@@ -7,7 +7,7 @@ export async function GET(request, env) {
     const now=Date.now();
     const {results}=await env.DB.prepare('SELECT kit,started_at,ends_at,amount,token_hash FROM rentals WHERE ends_at > ?').bind(now).all();
     const session=token(request), digest=session?await hash(session):'';
-    return json({now,kits:Array.from({length:5},(_,i)=>{const r=results.find(r=>r.kit===i+1);return {kit:i+1,busy:!!r,endsAt:r?.ends_at??null};}),mine:results.filter(r=>r.token_hash===digest).map(r=>({kit:r.kit,startedAt:r.started_at,endsAt:r.ends_at,amount:r.amount}))[0]??null});
+    return json({now,kits:Array.from({length:3},(_,i)=>{const r=results.find(r=>r.kit===i+1);return {kit:i+1,busy:!!r,endsAt:r?.ends_at??null};}),mine:results.filter(r=>r.token_hash===digest).map(r=>({kit:r.kit,startedAt:r.started_at,endsAt:r.ends_at,amount:r.amount}))[0]??null});
   } catch {return json({error:'현황을 불러오지 못했습니다. 잠시 후 다시 시도해주세요.'},503);}
 }
 export async function POST(request, env) {

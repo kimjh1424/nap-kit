@@ -1,0 +1,21 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { DatabaseSync } from 'node:sqlite';
+import { initializeDatabase } from '../server/database.mjs';
+import { submitInquiry } from '../server/inquiries.mjs';
+import { createAdmin } from '../server/admin.mjs';
+test('inquiries validate, throttle, remain private and appear for authenticated admin',async()=>{
+ const db=new DatabaseSync(':memory:');initializeDatabase(db);
+ const body={phone:'010-1234-5678',message:'키트 이용 문의입니다.',consent:true};
+ const send=(data,origin='http://localhost')=>submitInquiry(new Request('http://localhost/api/inquiries',{method:'POST',headers:{origin},body:JSON.stringify(data)}),db);
+ for(const data of [null,{...body,consent:false},{...body,message:'짧음'},{...body,message:'가'.repeat(2001)},{...body,phone:'123'}])assert.equal((await send(data)).status,400);
+ assert.equal((await send(body,'https://other.example')).status,403);
+ assert.equal((await send(body)).status,201);assert.equal((await send(body)).status,429);
+ const admin=createAdmin({db,password:'test-password'});
+ const request=(path,cookie='',data)=>new Request('http://localhost/api/admin/'+path,{method:data?'POST':'GET',headers:{origin:'http://localhost',cookie},...(data?{body:JSON.stringify(data)}:{})});
+ assert.equal((await admin(request('rentals'))).status,401);
+ const login=await admin(request('login','',{password:'test-password'}));const cookie=login.headers.get('set-cookie').split(';')[0];
+ const result=await(await admin(request('rentals',cookie))).json();assert.equal(result.inquiries.length,1);assert.equal(result.inquiries[0].message,body.message);assert.equal(result.inquiries[0].phone,'01012345678');
+ db.prepare('UPDATE inquiries SET created_at=?').run(Date.now()-31*86400000);
+ assert.equal((await(await admin(request('rentals',cookie))).json()).inquiries.length,0);db.close();
+});

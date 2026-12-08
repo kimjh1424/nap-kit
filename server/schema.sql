@@ -9,3 +9,11 @@ CREATE TABLE IF NOT EXISTS rentals (
  ends_at INTEGER NOT NULL,
  amount INTEGER NOT NULL CHECK(amount BETWEEN 2000 AND 12000)
 );
+
+CREATE TABLE IF NOT EXISTS inquiries (
+ id INTEGER PRIMARY KEY,
+ phone TEXT NOT NULL,
+ message TEXT NOT NULL,
+ created_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS inquiries_created_at ON inquiries(created_at);

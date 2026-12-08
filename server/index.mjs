@@ -3,6 +3,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { mkdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
+import { submitInquiry } from './inquiries.mjs';
 import { GET, POST } from './api.mjs';
 import { initializeDatabase } from './database.mjs';
 import { createAdmin, loadAdminPassword } from './admin.mjs';
@@ -16,15 +17,15 @@ export function createApp({databasePath=join(process.env.DATA_DIR||join(root,'da
  const server=createServer(async(req,res)=>{
   try{
    const url=new URL(req.url,process.env.PUBLIC_ORIGIN||process.env.RENDER_EXTERNAL_URL||('http://'+(req.headers.host||'localhost')));
-   if(url.pathname==='/api/kits'||url.pathname.startsWith('/api/admin/')){
+   if(url.pathname==='/api/inquiries'||url.pathname==='/api/kits'||url.pathname.startsWith('/api/admin/')){
     if(!['GET','POST'].includes(req.method)){res.writeHead(405,{'Allow':'GET, POST'});res.end();return;}
-    let body='';for await(const chunk of req){body+=chunk;if(Buffer.byteLength(body)>4096){res.writeHead(413);res.end();return;}}
+    let body='';for await(const chunk of req){body+=chunk;if(Buffer.byteLength(body)>16384){res.writeHead(413);res.end();return;}}
     const request=new Request(url,{method:req.method,headers:req.headers,...(req.method==='POST'?{body}:{})});
-    const response=await(url.pathname.startsWith('/api/admin/')?admin(request):(req.method==='GET'?GET:POST)(request,{DB}));
+    const response=await(url.pathname==='/api/inquiries'?submitInquiry(request,db):url.pathname.startsWith('/api/admin/')?admin(request):(req.method==='GET'?GET:POST)(request,{DB}));
     res.writeHead(response.status,Object.fromEntries(response.headers));res.end(await response.text());return;
    }
    if(req.method!=='GET'&&req.method!=='HEAD'){res.writeHead(405);res.end();return;}
-   const files={'/admin/':['admin.html','text/html; charset=utf-8'],'/admin':['admin.html','text/html; charset=utf-8'],'/admin.js':['admin.js','text/javascript; charset=utf-8'],'/':['index.html','text/html; charset=utf-8'],'/app.js':['app.js','text/javascript; charset=utf-8'],'/style.css':['style.css','text/css; charset=utf-8']};
+   const files={'/api-client.js':['api-client.js','text/javascript; charset=utf-8'],'/admin/':['admin.html','text/html; charset=utf-8'],'/admin':['admin.html','text/html; charset=utf-8'],'/admin.js':['admin.js','text/javascript; charset=utf-8'],'/':['index.html','text/html; charset=utf-8'],'/app.js':['app.js','text/javascript; charset=utf-8'],'/style.css':['style.css','text/css; charset=utf-8']};
    const file=files[url.pathname];if(!file){res.writeHead(404);res.end('Not found');return;}
    res.writeHead(200,{'Content-Type':file[1],'Cache-Control':'no-cache','X-Content-Type-Options':'nosniff','Referrer-Policy':'same-origin'});res.end(req.method==='HEAD'?undefined:readFileSync(join(root,'public',file[0])));
   }catch(error){console.error('Request failed:',error.message);res.writeHead(500,{'Content-Type':'application/json'});res.end(JSON.stringify({error:'서버 오류가 발생했습니다. 잠시 후 다시 시도해주세요.'}));}

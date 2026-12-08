@@ -8,7 +8,7 @@ export function validate(input) {
   const kit = Number(input.kit), hours = Number(input.hours);
   if (!/^01[016789]\d{7,8}$/.test(phone)) throw new Error('올바른 휴대전화 번호를 입력해주세요.');
   if (!/^\d{5,12}$/.test(student)) throw new Error('학번은 숫자 5~12자리로 입력해주세요.');
-  if (!Number.isInteger(kit) || kit < 1 || kit > 5) throw new Error('키트를 선택해주세요.');
+  if (!Number.isInteger(kit) || kit < 1 || kit > 3) throw new Error('키트를 선택해주세요.');
   if (!Number.isInteger(hours) || hours < 1 || hours > 6) throw new Error('이용 시간은 1~6시간 중 선택해주세요.');
   if (input.consent !== true) throw new Error('예약 정보 처리에 동의해주세요.');
   return {phone, student, kit, hours};

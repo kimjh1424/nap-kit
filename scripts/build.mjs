@@ -1,6 +1,6 @@
 import { cpSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
-for(const file of ['server/index.mjs','server/api.mjs','server/reservations.mjs','public/app.js','public/admin.js','server/admin.mjs','server/database.mjs']){
+for(const file of ['server/inquiries.mjs','server/index.mjs','server/api.mjs','server/reservations.mjs','public/api-client.js','public/app.js','public/admin.js','server/admin.mjs','server/database.mjs']){
  const result=spawnSync(process.execPath,['--check',file],{stdio:'inherit'});
  if(result.status!==0)process.exit(result.status||1);
 }

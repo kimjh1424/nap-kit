@@ -45,7 +45,9 @@ export function createAdmin({password,db,now=Date.now}) {
     }
     if(path==='/api/admin/rentals'&&request.method==='GET') {
       const rentals=db.prepare('SELECT kit,phone,student,started_at AS startedAt,ends_at AS endsAt,amount FROM rentals WHERE ends_at > ? ORDER BY kit').all(now());
-      return reply({rentals,now:now()});
+      db.prepare('DELETE FROM inquiries WHERE created_at <= ?').run(now()-30*86400000);
+      const inquiries=db.prepare('SELECT id,phone,message,created_at AS createdAt FROM inquiries ORDER BY created_at DESC,id DESC LIMIT 100').all();
+      return reply({rentals,inquiries,now:now()});
     }
     return reply({error:'지원하지 않는 요청입니다.'},404);
   };
