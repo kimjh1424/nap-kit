@@ -7,5 +7,3 @@
 .header-actions{display:flex;align-items:center;gap:18px}.admin-link{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:9px 17px;background:var(--ink);color:white;border-radius:9px;font-size:14px;font-weight:600;white-space:nowrap}.admin-link:hover{background:#3c3e62}@media(max-width:420px){.header-actions{gap:10px}.admin-link{padding:9px 12px}.header-actions .nav-link{font-size:12px}}
 
 .kits{grid-template-columns:repeat(3,minmax(0,1fr))}.inquiry{margin-top:32px}.inquiry textarea{display:block;width:100%;resize:vertical;border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit;color:var(--ink)}.inquiry textarea:focus-visible{outline:3px solid #9683dc;outline-offset:3px}.inquiry-card{padding:20px;background:white;border:1px solid var(--line);border-radius:12px;margin:12px 0}.inquiry-card p{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7}.header-actions{flex-wrap:wrap}
-
-fieldset>label{display:block;font-size:14px;font-weight:500;margin:17px 0 8px}
