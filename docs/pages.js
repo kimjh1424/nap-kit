@@ -1,0 +1,3 @@
+const kits=document.getElementById('kits');
+for(let kit=1;kit<=5;kit++){const b=document.createElement('button');b.className='kit';b.disabled=true;b.innerHTML='<span class="kit-icon"><svg viewBox="0 0 60 44" aria-hidden="true"><path d="M9 5Q30 10 51 5Q46 22 51 39Q30 34 9 39Q14 22 9 5Z" fill="currentColor"/></svg></span><strong>'+kit+'번</strong><span class="kit-state">현황 미연결</span>';kits.append(b);}
+document.getElementById('copy').onclick=async()=>{try{await navigator.clipboard.writeText('17130204031339');document.getElementById('copy').textContent='복사됨';}catch{document.getElementById('message').hidden=false;document.getElementById('message').textContent='계좌번호 17130204031339를 직접 복사해주세요.';}};

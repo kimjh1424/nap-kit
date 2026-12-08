@@ -51,3 +51,9 @@ GitHub Pages는 정적 파일만 제공하므로 이 앱의 공유 예약 DB를 
 `DATA_DIR`의 SQLite 파일이 영구 디스크에 저장됩니다. `RENDER_EXTERNAL_URL`을 사용해 HTTPS 요청과 관리자 쿠키를 처리합니다. 다른 리버스 프록시에서 배포하면 `PUBLIC_ORIGIN=https://실제주소`를 설정하세요. 서버 재시작 시 이용자 예약은 유지되고 관리자만 다시 로그인합니다.
 
 예약 확정 전 계좌·예금주·금액 및 종료 5분 전 반납 안내를 표시합니다. 예약 후에는 반납 권장 시각도 표시합니다.
+
+## GitHub Pages (안내 화면)
+
+`npm run build:pages`로 `docs/`에 정적 안내 화면을 생성합니다. GitHub 저장소 Settings → Pages → Deploy from a branch에서 `main` / `/docs`를 선택하고 Save하면 됩니다. 예정 주소는 https://kimjh1424.github.io/nap-kit/ 입니다.
+
+이 버전은 화면과 이용 안내만 제공하며 온라인 예약·공유 현황·관리자 로그인은 비활성화됩니다. 전화번호·학번 입력과 API 호출도 수행하지 않습니다. 기존 Node 서버 버전은 그대로 유지됩니다.
