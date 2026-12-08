@@ -1,0 +1,22 @@
+# Paid service + persistent disk. Review pricing before deploying.
+services:
+  - type: web
+    name: nap-kit
+    runtime: node
+    plan: 0.5c-512mb
+    buildCommand: npm test && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/kits
+    envVars:
+      - key: NODE_VERSION
+        value: 22.23.3
+      - key: HOST
+        value: 0.0.0.0
+      - key: DATA_DIR
+        value: /var/data/nap-kit
+      - key: ADMIN_PASSWORD
+        sync: false
+    disk:
+      name: nap-kit-data
+      mountPath: /var/data
+      sizeGB: 1

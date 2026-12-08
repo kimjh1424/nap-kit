@@ -1,0 +1,5 @@
+{
+  "name": "nap-kit", "version": "1.0.0", "private": true, "type": "module",
+  "engines": {"node": ">=22.13.0"},
+  "scripts": {"dev": "node --experimental-sqlite server/index.mjs", "start": "node --experimental-sqlite server/index.mjs", "test": "node --experimental-sqlite --test tests/*.test.mjs", "build": "node scripts/build.mjs"}
+}
